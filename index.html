@@ -273,3 +273,150 @@ max-width: 750px {
 
   .hero {
     min-height:
+;
+    padding: 80px 6%;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BNK</div>
+
+  <button class="menu" onclick="toggleMenu()">☰</button>
+
+  <nav id="navigation">
+    <a href="#home">Главная</a>
+    <a href="#about">О проекте</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-label">BARNAKOLESAH · OFFICIAL</div>
+
+  <h1>
+    БОЛЬШЕ ЧЕМ
+
+    <span>ПРОСТО САЙТ.</span>
+  </h1>
+
+  <p>
+    Добро пожаловать в BNK.
+    Открой для себя новый уровень
+    возможностей.
+  </p>
+
+  <a href="#catalog" class="btn">ОТКРЫТЬ КАТАЛОГ →</a>
+</section>
+
+<section id="about">
+  <div class="section-label">О НАС</div>
+  <h2>Добро пожаловать в BNK</h2>
+
+  <p class="about-text">
+    BNK — BarNaKolesah.
+    Мы создаём современную платформу,
+    объединяющую каталог товаров,
+    удобный поиск и комфортное взаимодействие
+    с посетителями.
+  </p>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="catalog-header">
+    <div>
+      <div class="section-label">BNK COLLECTION</div>
+      <h2>Наш каталог</h2>
+    </div>
+
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Поиск по каталогу..."
+      oninput="filterProducts()"
+    >
+  </div>
+
+  <div class="products" id="products">
+
+    <article class="product">
+      <div class="product-image">BNK</div>
+      <div class="product-info">
+        <h3>Товар №1</h3>
+        <p>Описание товара появится после заполнения каталога.</p>
+        <div class="price">Цена по запросу</div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-image">BNK</div>
+      <div class="product-info">
+        <h3>Товар №2</h3>
+        <p>Описание товара появится после заполнения каталога.</p>
+        <div class="price">Цена по запросу</div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-image">BNK</div>
+      <div class="product-info">
+        <h3>Товар №3</h3>
+        <p>Описание товара появится после заполнения каталога.</p>
+        <div class="price">Цена по запросу</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="section-label">CONTACTS</div>
+  <h2>Связаться с нами</h2>
+  <p>По вопросам сотрудничества и заказов.</p>
+  <a href="mailto:info@barnakolesah.ru" class="btn">
+    НАПИСАТЬ НАМ
+  </a>
+</section>
+</main>
+
+<footer>
+  <div><span>BNK</span> — BarNaKolesah</div>
+  <div>© 2026 BNK. Все права защищены.</div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navigation').classList.toggle('open');
+}
+
+function filterProducts() {
+  const query = document.getElementById('search').value.toLowerCase();
+
+  document.querySelectorAll('.product').forEach(product => {
+    product.style.display = product.innerText.toLowerCase().includes(query)
+      ? ''
+      : 'none';
+  });
+}
+</script>
+
+</body>
+</html> 540px
