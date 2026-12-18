@@ -2,421 +2,281 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="BNK — BarNaKolesah. Официальный сайт.">
-<title>BNK — BarNaKolesah</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNK — каталог</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --gold: #d6ad55;
-  --black: #080808;
-  --gray: #171717;
-}
-
-body {
-  background: var(--black);
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  height: 85px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #292929;
-  position: sticky;
-  top: 0;
-  background: rgba(8,8,8,.96);
-  z-index: 10;
-}
-
-.logo {
-  font-size: 34px;
-  font-weight: 900;
-  letter-spacing: 5px;
-  color: var(--gold);
-}
-
-nav {
-  display: flex;
-  gap: 35px;
-}
-
-nav a {
-  color: #ddd;
-  text-decoration: none;
-  font-size: 14px;
-  transition: .3s;
-}
-
-nav a:hover {
-  color: var(--gold);
-}
-
-.menu {
-  display: none;
-  color: var(--gold);
-  font-size: 27px;
-  background: none;
-  border: none;
-}
-
-.hero {
-  min-height: 620px;
-  padding: 120px 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    linear-gradient(90deg, #080808 5%, rgba(8,8,8,.8) 55%, rgba(8,8,8,.3)),
-    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85")
-    center/cover;
-}
-
-.hero-label {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-size: clamp(45px, 7vw, 85px);
-  max-width: 750px;
-  line-height: 1.08;
-  margin-bottom: 25px;
-}
-
-.hero h1 span {
-  color: var(--gold);
-}
-
-.hero p {
-  color: #bbb;
-  font-size: 18px;
-  max-width: 480px;
-  line-height: 1.7;
-  margin-bottom: 35px;
-}
-
-.btn {
-  display: inline-block;
-  width: fit-content;
-  padding: 16px 32px;
-  background: var(--gold);
-  color: #080808;
-  font-weight: bold;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.btn:hover {
-  background: #f0cc79;
-  transform: translateY(-3px);
-}
-
-section {
-  padding: 90px 8%;
-}
-
-.section-label {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 12px;
-  margin-bottom: 15px;
-}
-
-h2 {
-  font-size: 38px;
-  margin-bottom: 20px;
-}
-
-.about-text {
-  color: #aaa;
-  line-height: 1.8;
-  max-width: 650px;
-}
-
-.catalog {
-  background: #101010;
-}
-
-.catalog-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 35px;
-}
-
-.search {
-  background: #1d1d1d;
-  border: 1px solid #333;
-  padding: 15px;
-  color: white;
-  outline: none;
-  width: 260px;
-  max-width: 100%;
-}
-
-.search:focus {
-  border-color: var(--gold);
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-}
-
-.product {
-  background: #191919;
-  border: 1px solid #292929;
-  transition: .3s;
-}
-
-.product:hover {
-  border-color: var(--gold);
-  transform: translateY(-5px);
-}
-
-.product-image {
-  height: 210px;
-  background: linear-gradient(135deg,#292929,#111);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  font-size: 40px;
-}
-
-.product-info {
-  padding: 25px;
-}
-
-.product-info h3 {
-  margin-bottom: 12px;
-}
-
-.product-info p {
-  color: #999;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-.price {
-  color: var(--gold);
-  font-weight: bold;
-}
-
-.contacts {
-  text-align: center;
-}
-
-.contacts p {
-  color: #aaa;
-  margin: 15px 0 30px;
-}
-
-footer {
-  padding: 35px 8%;
-  border-top: 1px solid #292929;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  color: #777;
-  font-size: 13px;
-}
-
-footer span {
-  color: var(--gold);
-}
-
-max-width: 750px {
-  header {
-    padding: 0 6%;
-    height: 70px;
-  }
-
-  .menu {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 70px;
-    left: 0;
-    width: 100%;
-    background: #111;
-    flex-direction: column;
-    padding: 25px;
-    gap: 25px;
-  }
-
-  nav.open {
-    display: flex;
-  }
-
-  .hero {
-    min-height:
-;
-    padding: 80px 6%;
-  }
-
-  section {
-    padding: 65px 6%;
-  }
-
-  .products {
-    grid-template-columns: 1fr;
-  }
-
-  h2 {
-    font-size: 30px;
-  }
-}
+:root{--bg:#090909;--card:#151515;--gold:#c7a45a;--text:#f4f1e9;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:70px;background:#0b0b0b;border-bottom:1px solid #30291e;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1150px)/2),20px);position:sticky;top:0;z-index:5}
+.logo{font-size:30px;font-weight:900;letter-spacing:6px;color:var(--gold)}
+.btn{background:var(--gold);color:#111;border:0;padding:13px 18px;font-weight:bold;border-radius:3px}
+.hero{min-height:480px;padding:90px max(calc((100% - 1150px)/2),22px);background:linear-gradient(90deg,#090909 5%,#090909bb),url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1500') center/cover}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:20px 0}
+.hero p{color:#ccc;line-height:1.7;max-width:520px}
+section{max-width:1150px;margin:auto;padding:55px 20px}
+h2{font-size:32px;margin:12px 0}
+.muted{color:var(--muted);line-height:1.6}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tile{height:220px;position:relative;overflow:hidden;border:1px solid #393226;cursor:pointer}
+.tile img{width:100%;height:100%;object-fit:cover;opacity:.7}
+.tile b{position:absolute;bottom:18px;left:18px;font-size:25px}
+.search{width:100%;padding:14px;background:#171717;border:1px solid #393226;color:white;margin:20px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter{background:#151515;color:#ddd;border:1px solid #393226;padding:10px}
+.filter.active{background:var(--gold);color:#111}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:var(--card);border:1px solid #302b22;min-width:0}
+.product img{width:100%;height:175px;object-fit:cover}
+.info{padding:13px}
+.info h3{font-size:16px;min-height:36px}
+.price{color:var(--gold);font-size:19px;font-weight:bold;margin:12px 0}
+.add{width:100%;padding:11px;border:1px solid var(--gold);background:none;color:var(--gold)}
+.add:hover{background:var(--gold);color:#111}
+footer{border-top:1px solid #302b22;padding:30px 20px;color:#888;text-align:center}
+.overlay{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:15px}
+.overlay.show{display:flex}
+.modal{background:#151515;border:1px solid var(--gold);padding:24px;width:min(550px,100%);max-height:90vh;overflow:auto}
+.modal h2{margin-top:0}
+.close{float:right;background:none;border:0;color:white;font-size:26px}
+.cartline{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #393226}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{background:#292929;color:white;border:1px solid #555;padding:5px 11px}
+.total{display:flex;justify-content:space-between;color:var(--gold);font-weight:bold;font-size:19px;padding:20px 0}
+.field{display:block;width:100%;padding:13px;background:#090909;color:white;border:1px solid #393226;margin:8px 0 15px}
+.age{position:fixed;inset:0;background:#080808;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.agebox{border:1px solid var(--gold);padding:35px;text-align:center;width:min(420px,100%)}
+.notice{font-size:12px;color:#999;line-height:1.6;border:1px solid #302b22;padding:15px;margin-top:25px}
+max-width:850px{.products{grid-template-columns:repeat(3,1fr)}}
+max-width:600px{.products{grid-template-columns:repeat(2,1fr);gap:9px}.product img{height:135px}.tiles{grid-template-columns:1fr}.tile{height:170px}.hero{padding-top:70px;padding-bottom:70px}.hero h1{font-size:45px}section{padding:40px 15px}.info{padding:10px}.info h3{font-size:14px}}
 </style>
 </head>
-
 <body>
 
+<div class="age" id="age">
+ <div class="agebox">
+  <div
+    ="logo">BNK</div>
+  <h2>Вам есть 18 лет?</h2>
+  <p class="muted">Подтвердите возраст для просмотра каталога.</p>
+  <button class="btn" onclick="acceptAge()">Да, мне есть 18</button>
+ </div>
+</div>
+
 <header>
-  <div class="logo">BNK</div>
-
-  <button class="menu" onclick="toggleMenu()">☰</button>
-
-  <nav id="navigation">
-    <a href="#home">Главная</a>
-    <a href="#about">О проекте</a>
-    <a href="#catalog">Каталог</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
+ <div class="logo">BNK</div>
+ <button class="btn" onclick="openCart()">Корзина <span id="count">0</span></button>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-label">BARNAKOLESAH · OFFICIAL</div>
+<div class="hero">
+ <div class="eyebrow">BNK · КАТАЛОГ</div>
+ <h1>Вкус.
+Атмосфера.
+<span style="color:#c7a45a">Твой выбор.</span></h1>
+ <p>Каталог напитков и безалкогольной продукции BNK. Знакомься с ассортиментом и отправляй заявку администратору.</p>
+ <a href="#catalog"><button class="btn">Смотреть каталог</button></a>
+</div>
 
-  <h1>
-    БОЛЬШЕ ЧЕМ
-
-    <span>ПРОСТО САЙТ.</span>
-  </h1>
-
-  <p>
-    Добро пожаловать в BNK.
-    Открой для себя новый уровень
-    возможностей.
-  </p>
-
-  <a href="#catalog" class="btn">ОТКРЫТЬ КАТАЛОГ →</a>
-</section>
-
-<section id="about">
-  <div class="section-label">О НАС</div>
-  <h2>Добро пожаловать в BNK</h2>
-
-  <p class="about-text">
-    BNK — BarNaKolesah.
-    Мы создаём современную платформу,
-    объединяющую каталог товаров,
-    удобный поиск и комфортное взаимодействие
-    с посетителями.
-  </p>
-</section>
-
-<section class="catalog" id="catalog">
-  <div class="catalog-header">
-    <div>
-      <div class="section-label">BNK COLLECTION</div>
-      <h2>Наш каталог</h2>
-    </div>
-
-    <input
-      class="search"
-      id="search"
-      type="search"
-      placeholder="Поиск по каталогу..."
-      oninput="filterProducts()"
-    >
+<section>
+ <div class="eyebrow">КАТЕГОРИИ</div>
+ <h2>Выбери настроение</h2>
+ <div class="tiles">
+  <div class="tile" onclick="choose('Пиво')">
+   <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600">
+   <b>Пиво</b>
   </div>
-
-  <div class="products" id="products">
-
-    <article class="product">
-      <div class="product-image">BNK</div>
-      <div class="product-info">
-        <h3>Товар №1</h3>
-        <p>Описание товара появится после заполнения каталога.</p>
-        <div class="price">Цена по запросу</div>
-      </div>
-    </article>
-
-    <article class="product">
-      <div class="product-image">BNK</div>
-      <div class="product-info">
-        <h3>Товар №2</h3>
-        <p>Описание товара появится после заполнения каталога.</p>
-        <div class="price">Цена по запросу</div>
-      </div>
-    </article>
-
-    <article class="product">
-      <div class="product-image">BNK</div>
-      <div class="product-info">
-        <h3>Товар №3</h3>
-        <p>Описание товара появится после заполнения каталога.</p>
-        <div class="price">Цена по запросу</div>
-      </div>
-    </article>
-
+  <div class="tile" onclick="choose('Вино')">
+   <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600">
+   <b>Вино</b>
   </div>
+  <div class="tile" onclick="choose('Крепкое')">
+   <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600">
+   <b>Крепкое</b>
+  </div>
+ </div>
 </section>
 
-<section class="contacts" id="contacts">
-  <div class="section-label">CONTACTS</div>
-  <h2>Связаться с нами</h2>
-  <p>По вопросам сотрудничества и заказов.</p>
-  <a href="mailto:info@barnakolesah.ru" class="btn">
-    НАПИСАТЬ НАМ
-  </a>
+<section id="catalog">
+ <div class="eyebrow">АССОРТИМЕНТ BNK</div>
+ <h2>Каталог продукции</h2>
+ <p class="muted">Выбери категорию или найди товар.</p>
+ <input class="search" id="search" placeholder="Поиск по каталогу..." oninput="render()">
+ <div class="filters" id="filters"></div>
+ <div class="products" id="products"></div>
+ <div class="notice">Каталог носит информационный характер. Корзина формирует демонстрационную заявку. Она не отправляет заказ автоматически и не принимает оплату.</div>
 </section>
-</main>
 
 <footer>
-  <div><span>BNK</span> — BarNaKolesah</div>
-  <div>© 2026 BNK. Все права защищены.</div>
+ <div class="logo">BNK</div>
+ <p>Каталог продукции BNK · 2026</p>
 </footer>
 
+<div class="overlay" id="cartModal">
+ <div class="modal">
+  <button class="close" onclick="closeCart()">×</button>
+  <h2>Корзина</h2>
+  <div id="cartItems"></div>
+  <div class="total"><span>Итого:</span><span id="total">0 ₽</span></div>
+  <p class="muted">Демонстрационная заявка администратору.</p>
+  <label>Ваше имя</label>
+  <input class="field" id="customer" placeholder="Введите имя">
+  <label>Контакт для связи</label>
+  <input class="field" id="contact" placeholder="Телефон или Telegram">
+  <button class="btn" style="width:100%" onclick="makeRequest()">Сформировать заявку</button>
+  <p id="result" class="muted"></p>
+ </div>
+</div>
+
 <script>
-function toggleMenu() {
-  document.getElementById('navigation').classList.toggle('open');
+const products=[
+["Бад (Bud)","Пиво",200,"https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=500"],
+["Шпатен","Пиво",250,"https://images.unsplash.com/photo-1513558161293-c940848bb7f2?w=500"],
+["Мельник","Пиво",200,"https://images.unsplash.com/photo-1608270586620-248524c67de9?w=500"],
+["Маре Альто · белое","Вино",1300,"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500"],
+["Алазанская долина · белое","Вино",1200,"https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=500"],
+["Кастилио · белое","Вино",1200,"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500"],
+["Пино Гриджино · белое","Вино",1200,"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500"],
+["Киндзмараули · красное","Вино",1200,"https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=500"],
+["Саперави · красное","Вино",1300,"https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=500"],
+["Байкал 0.5 л","Водка",1000,"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500"],
+["Тундра 0.5 л","Водка",1000,"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500"],
+["Белуга 0.5 л","Водка",1600,"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500"],
+["Старейшина 3 года 0.5 л","Коньяк",1200,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
+["Старейшина 5 лет 0.5 л","Коньяк",1500,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
+["Армянский коньяк 5 звёзд 0.5 л","Коньяк",1400,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
+["Ballantine’s 0.7 л","Вис
+ ete cart[i];
+ updateCount();
+ renderCart();
 }
 
-function filterProducts() {
-  const query = document.getElementById('search').value.toLowerCase();
-
-  document.querySelectorAll('.product').forEach(product => {
-    product.style.display = product.innerText.toLowerCase().includes(query)
-      ? ''
-      : 'none';
-  });
+function makeRequest(){
+ const keys=Object.keys(cart).filter(k=>cart[k]>0);
+ const name=document.getElementById("customer").value.trim();
+ const contact=document.getElementById("contact").value.trim();
+ const result=document.getElementById("result");
+ if(!keys.length){result.textContent="Сначала добавь товары.";return}
+ if(!name||!contact){result.textContent="Заполни имя и контакт.";return}
+ const rows=keys.map(k=>`${products[k][0]} × ${cart[k]} = ${products[k][2]*cart[k]} ₽`);
+ const sum=keys.reduce((s,k)=>s+products[k][2]*cart[k],0);
+ const message=`Заявка BNK\nИмя: ${name}\nКонтакт: ${contact}\n\n${rows.join("\n")}\n\nИтого: ${sum} ₽`;
+ const blob=new Blob([message],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="BNK-zayavka.txt";a.click();
+ URL.revokeObjectURL(url);
+ result.textContent="Заявка сформирована и скачана в виде текстового файла. Автоматической отправки пока нет.";
 }
+
+drawFilters();
+render();
+updateCount();
 </script>
-
 </body>
-</html> 540px
+</html> class
+ки",3000,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
+["Red Label 0.7 л","Виски",3000,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
+["Jack Daniel’s 0.7 л","Виски",3000,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
+["Martini Prosecco 0.75 л","Игристое",2000,"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500"],
+["Martini Asti 0.75 л","Игристое",2000,"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500"],
+["Martini Bianco 0.75 л","Вермут",1700,"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500"],
+["Санте Стефано Бьянко 0.75 л","Вермут",1300,"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500"],
+["Барристер 0.7 л","Джин",1500,"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500"],
+["Rich яблоко 1 л","Безалкогольная продукция",400,"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"],
+["Rich апельсин 1 л","Безалкогольная продукция",400,"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"],
+["Rich вишня 1 л","Безалкогольная продукция",400,"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"],
+["Добрый Cola 1 л","Безалкогольная продукция",400,"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500"]
+];
+
+const categories=["Все","Пиво","Вино","Водка","Коньяк","Виски","Игристое","Вермут","Джин","Безалкогольная продукция","Сигареты"];
+let category="Все";
+let cart={};
+
+function acceptAge(){
+ sessionStorage.setItem("bnk_age","yes");
+ document.getElementById("age").style.display="none";
+}
+if(sessionStorage.getItem("bnk_age")==="yes"){
+ document.getElementById("age").style.display="none";
+}
+
+function choose(c){
+ category=c;
+ drawFilters();
+ render();
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+}
+
+function drawFilters(){
+ document.getElementById("filters").innerHTML=categories.map(c=>
+ `<button class="filter ${c===category?'active':''}" onclick="choose('${c}')">${c}</button>`
+ ).join("");
+}
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ if(category==="Сигареты"){
+  document.getElementById("products").innerHTML=
+  '<div class="product"><div class="info"><h3>Сигареты</h3><p class="muted">Уточняйте у администратора</p><div class="price">от 400 ₽</div></div></div>';
+  return;
+ }
+ const list=products.map((p,i)=>({...{p,i}})).filter(x=>{
+  const p=x.p;
+  const catOk=category==="Все"||p[1]===category||
+   (category==="Крепкое"&&["Водка","Коньяк","Виски","Джин","Вермут"].includes(p[1]));
+  return catOk&&p[0].toLowerCase().includes(q);
+ });
+ document.getElementById("products").innerHTML=list.map(x=>
+ `<div class="product">
+  <img src="${x.p[3]}" alt="${x.p[0]}">
+  <div class="info">
+   <h3>${x.p[0]}</h3>
+   <div class="muted">${x.p[1]}</div>
+   <div class="price">${x.p[2].toLocaleString("ru-RU")} ₽</div>
+   <button class="add" onclick="add(${x.i})">Добавить в корзину</button>
+  </div>
+ </div>`
+ ).join("")||'<p class="muted">Ничего не найдено</p>';
+}
+
+function add(i){
+ cart[i]=(cart[i]||0)+1;
+ updateCount();
+}
+
+function updateCount(){
+ document.getElementById("count").textContent=
+ Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function openCart(){
+ renderCart();
+ document.getElementById("cartModal").classList.add("show");
+}
+function closeCart(){
+ document.getElementById("cartModal").classList.remove("show");
+}
+
+function renderCart(){
+ const keys=Object.keys(cart).filter(k=>cart[k]>0);
+ document.getElementById("cartItems").innerHTML=keys.length?
+ keys.map(k=>`
+ <div class="cartline">
+  <div><b>${products[k][0]}</b>
+<span class="muted">${products[k][2]} ₽</span></div>
+  <div class="qty">
+   <button onclick="changeQty(${k},-1)">−</button>
+   ${cart[k]}
+   <button onclick="changeQty(${k},1)">+</button>
+  </div>
+ </div>`).join(""):'<p class="muted">Корзина пуста</p>';
+ const sum=keys.reduce((s,k)=>s+products[k][2]*cart[k],0);
+ document.getElementById("total").textContent=sum.toLocaleString("ru-RU")+" ₽";
+}
+
+function changeQty(i,d){
+ cart[i]=(cart[i]||0)+d;
+ if(cart[i]<=0)del
