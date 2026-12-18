@@ -59,14 +59,9 @@ max-width:600px{.products{grid-template-columns:repeat(2,1fr);gap:9px}.product i
 <div class="age" id="age">
  <div class="agebox">
   <div
-    ="logo">BNK</div>
+   ="logo">BNK</div>
   <h2>Вам есть 18 лет?</h2>
-  <p class="muted">Подтвердите возраст для просмотра каталога.</p>
-  <button class="btn" onclick="acceptAge()">Да, мне есть 18</button>
- </div>
-</div>
-
-<header>
+  <header>
  <div class="logo">BNK</div>
  <button class="btn" onclick="openCart()">Корзина <span id="count">0</span></button>
 </header>
@@ -147,39 +142,14 @@ const products=[
 ["Старейшина 3 года 0.5 л","Коньяк",1200,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
 ["Старейшина 5 лет 0.5 л","Коньяк",1500,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
 ["Армянский коньяк 5 звёзд 0.5 л","Коньяк",1400,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
-["Ballantine’s 0.7 л","Вис
- ete cart[i];
- updateCount();
- renderCart();
-}
-
-function makeRequest(){
- const keys=Object.keys(cart).filter(k=>cart[k]>0);
- const name=document.getElementById("customer").value.trim();
- const contact=document.getElementById("contact").value.trim();
- const result=document.getElementById("result");
- if(!keys.length){result.textContent="Сначала добавь товары.";return}
- if(!name||!contact){result.textContent="Заполни имя и контакт.";return}
- const rows=keys.map(k=>`${products[k][0]} × ${cart[k]} = ${products[k][2]*cart[k]} ₽`);
- const sum=keys.reduce((s,k)=>s+products[k][2]*cart[k],0);
- const message=`Заявка BNK\nИмя: ${name}\nКонтакт: ${contact}\n\n${rows.join("\n")}\n\nИтого: ${sum} ₽`;
- const blob=new Blob([message],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="BNK-zayavka.txt";a.click();
- URL.revokeObjectURL(url);
- result.textContent="Заявка сформирована и скачана в виде текстового файла. Автоматической отправки пока нет.";
-}
-
-drawFilters();
-render();
-updateCount();
-</script>
-</body>
-</html> class
-ки",3000,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
+["Ballantine’s 0.7 л","Виски",3000,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
 ["Red Label 0.7 л","Виски",3000,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
-["Jack Daniel’s 0.7 л","Виски",3000,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
+["Jack Daniel
+  <p class="muted">Подтвердите возраст для просмотра каталога.</p>
+  <button class="btn" onclick="acceptAge()">Да, мне есть 18</button>
+ </div>
+</div> class
+ 0.7 л","Виски",3000,"https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500"],
 ["Martini Prosecco 0.75 л","Игристое",2000,"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500"],
 ["Martini Asti 0.75 л","Игристое",2000,"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500"],
 ["Martini Bianco 0.75 л","Вермут",1700,"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500"],
@@ -189,9 +159,8 @@ updateCount();
 ["Rich апельсин 1 л","Безалкогольная продукция",400,"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"],
 ["Rich вишня 1 л","Безалкогольная продукция",400,"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"],
 ["Добрый Cola 1 л","Безалкогольная продукция",400,"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500"]
-];
-
-const categories=["Все","Пиво","Вино","Водка","Коньяк","Виски","Игристое","Вермут","Джин","Безалкогольная продукция","Сигареты"];
+];’s
+ const categories=["Все","Пиво","Вино","Водка","Коньяк","Виски","Игристое","Вермут","Джин","Безалкогольная продукция","Сигареты"];
 let category="Все";
 let cart={};
 
@@ -279,4 +248,32 @@ function renderCart(){
 
 function changeQty(i,d){
  cart[i]=(cart[i]||0)+d;
- if(cart[i]<=0)del
+ if(cart[i]<=0)delete cart[i];
+ updateCount();
+ renderCart();
+}
+
+function makeRequest(){
+ const keys=Object.keys(cart).filter(k=>cart[k]>0);
+ const name=document.getElementById("customer").value.trim();
+ const contact=document.getElementById("contact").value.trim();
+ const result=document.getElementById("result");
+ if(!keys.length){result.textContent="Сначала добавь товары.";return}
+ if(!name||!contact){result.textContent="Заполни имя и контакт.";return}
+ const rows=keys.map(k=>`${products[k][0]} × ${cart[k]} = ${products[k][2]*cart[k]} ₽`);
+ const sum=keys.reduce((s,k)=>s+products[k][2]*cart[k],0);
+ const message=`Заявка BNK\nИмя: ${name}\nКонтакт: ${contact}\n\n${rows.join("\n")}\n\nИтого: ${sum} ₽`;
+ const blob=new Blob([message],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="BNK-zayavka.txt";a.click();
+ URL.revokeObjectURL(url);
+ result.textContent="Заявка сформирована и скачана в виде текстового файла. Автоматической отправки пока нет.";
+}
+
+drawFilters();
+render();
+updateCount();
+</script>
+</body>
+</html>
