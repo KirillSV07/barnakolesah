@@ -2,271 +2,112 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BNK — Каталог</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNK (BarNaKolesah) в Новосибирске | Каталог и контакты</title>
+<meta name="description" content="BNK (BarNaKolesah), Новосибирск. Информационный каталог напитков и контакты администратора.">
+<link rel="canonical" href="https://kirillsv07.github.io/barnakolesah/">
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090909;color:#f5f5f5;
- font-family:Arial,sans-serif
-}
-header{
- padding:22px 16px;text-align:center;
- border-bottom:1px solid #b99748;
- background:#101010
-}
-.logo{font-size:36px;font-weight:900;letter-spacing:8px;color:#d5b15b}
-header p{color:#aaa;margin:8px 0 0}
-main{max-width:1100px;margin:auto;padding:20px 15px}
-h1,h2{color:#d5b15b}
-.hero{
- text-align:center;padding:45px 15px;
- background:linear-gradient(135deg,#191919,#080808);
- border:1px solid #3b3020;border-radius:18px
-}
-.hero h1{font-size:34px;margin:0 0 12px}
-.hero p{color:#bbb}
-.categories{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin:25px 0
-}
-.category{
- min-height:100px;border:1px solid #80652e;
- border-radius:12px;background:#171717;
- display:flex;align-items:center;justify-content:center;
- text-align:center;color:#d5b15b;font-weight:bold;
- cursor:pointer;padding:10px
-}
-input{
- width:100%;padding:14px;background:#171717;
- color:white;border:1px solid #66532e;
- border-radius:9px;margin:10px 0
-}
-.products{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
- gap:14px
-}
-.product{
- background:#151515;border:1px solid #383027;
- border-radius:12px;padding:15px
-}
-.product h3{font-size:16px;min-height:38px}
-.price{color:#d5b15b;font-size:19px;font-weight:bold}
-button{
- cursor:pointer;border:0;border-radius:8px;
- padding:12px;background:#c6a14d;color:#111;
- font-weight:bold
-}
-.product button{width:100%;margin-top:10px}
-.secondary{background:#28231a;color:#e0bd69}
-.cart{
- margin-top:30px;padding:20px;
- border:1px solid #80652e;border-radius:14px;
- background:#141414
-}
-.cart-row{
- display:flex;justify-content:space-between;
- gap:10px;padding:10px 0;border-bottom:1px solid #333
-}
-.cart-row button{padding:5px 10px}
-.total{font-size:22px;color:#d5b15b;margin:18px 0}
-.modal{
- display:none;position:fixed;inset:0;
- background:#000d;z-index:10;
- align-items:center;justify-content:center;padding:15px
-}
-.modal-content{
- background:#151515;border:1px solid #b99748;
- border-radius:18px;padding:25px;
- max-width:420px;width:100%;text-align:center
-}
-.phone{
- font-size:27px;color:#d5b15b;
- font-weight:bold;margin:22px 0
-}
-.modal-content button{width:100%;margin-top:10px}
-.close{background:#333;color:white}
-footer{text-align:center;color:#777;padding:30px}
-@media(max-width:480px){
- .categories{grid-template-columns:1fr 1fr}
- .hero h1{font-size:27px}
-}
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--gold:#e3c275;--line:#574629}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f4efe6;font:1rem/1.55 system-ui,sans-serif}
+header,footer{text-align:center;padding:1.25rem;background:#101010}
+header{border-bottom:1px solid var(--line)}
+main{width:min(100% - 2rem,68rem);margin:1.5rem auto 3rem}
+h1,h2,h3,p{margin:0 0 .6rem} h2,h3{color:var(--gold)}
+.logo{font-size:2.25rem;font-weight:850;letter-spacing:.22em;color:var(--gold)}
+.hero,.contacts{padding:clamp(1.1rem,5vw,3rem);border:1px solid var(--line);border-radius:1.2rem;background:linear-gradient(135deg,#1d1913,#101010);text-align:center}
+.hero h1{font-size:clamp(1.85rem,6vw,3.5rem);line-height:1.1;color:var(--gold)}
+.hero p,.product p,footer{color:#cec6b8}
+.cta{display:inline-block;margin-top:.65rem;padding:.72rem 1rem;border-radius:.6rem;background:var(--gold);color:#16120c;font-weight:750;text-decoration:none}
+section+section{margin-top:2rem}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:.8rem;margin-bottom:1rem}
+label{display:grid;gap:.3rem}
+input,select{width:100%;min-height:44px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.5rem;background:#171717;color:#fff;font:inherit}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem}
+.product{padding:.85rem;background:var(--panel);border:1px solid var(--line);border-radius:.7rem;overflow-wrap:anywhere}
+.product h3{font-size:1rem}.product .price{color:var(--gold);font-weight:750;margin:0}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:520px){.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">BNK</div>
- <p>Вкус. Атмосфера. Твой выбор.</p>
-</header>
-
+<header><div class="logo">BNK</div></header>
 <main>
- <section class="hero">
-  <h1>Каталог BNK</h1>
-  <p>Выбирай товары и знакомься с ассортиментом</p>
- </section>
-
- <div class="categories">
-  <div class="category" onclick="filterCategory('Пиво')">🍺 ПИВО</div>
-  <div class="category" onclick="filterCategory('Вино')">🍷 ВИНО</div>
-  <div class="category" onclick="filterCategory('Виски')">🥃 КРЕПКИЕ НАПИТКИ</div>
- </div>
-
- <h2>Каталог товаров</h2>
- <input id="search" placeholder="Поиск товара..." oninput="render()">
-
- <div id="products" class="products"></div>
-
- <section class="cart">
-  <h2>Корзина</h2>
-  <div id="cartItems">Корзина пуста</div>
-  <div class="total" id="total">Итого: 0 ₽</div>
-  <button onclick="checkout()">Заказать / связаться</button>
-  <button class="secondary" onclick="clearCart()">Очистить корзину</button>
- </section>
+<section class="hero" aria-labelledby="intro">
+  <h1 id="intro">BNK в Новосибирске</h1>
+  <p>BarNaKolesah: каталог и контакты</p>
+  <a class="cta" href="#contacts">Контакты</a>
+</section>
+<section aria-labelledby="catalog">
+  <h2 id="catalog">Каталог</h2>
+  <div class="controls" id="filters" hidden>
+    <label>Поиск по названию <input id="search" type="search" placeholder="Например, Rich"></label>
+    <label>Категория <select id="category"><option value="">Все категории</option><option value="Пиво">Пиво</option><option value="Вино">Вино</option><option value="Водка">Водка</option><option value="Коньяк">Коньяк</option><option value="Виски">Виски</option><option value="Игристое">Игристое</option><option value="Вермут">Вермут</option><option value="Джин">Джин</option><option value="Безалкогольное">Безалкогольное</option><option value="Табачная продукция">Табачная продукция</option></select></label>
+  </div>
+  <p id="empty" role="status" hidden>Ничего не найдено. Попробуй другой запрос или категорию.</p>
+  <div class="products">
+  <article class="product" data-category="Пиво"><h3>Бад (Bud)</h3><p>Пиво</p><p class="price">200 ₽</p></article>
+  <article class="product" data-category="Пиво"><h3>Шпатен</h3><p>Пиво</p><p class="price">250 ₽</p></article>
+  <article class="product" data-category="Пиво"><h3>Мельник</h3><p>Пиво</p><p class="price">200 ₽</p></article>
+  <article class="product" data-category="Вино"><h3>Маре Альто</h3><p>Вино</p><p class="price">1 300 ₽</p></article>
+  <article class="product" data-category="Вино"><h3>Алазанская долина</h3><p>Вино</p><p class="price">1 200 ₽</p></article>
+  <article class="product" data-category="Вино"><h3>Кастилио</h3><p>Вино</p><p class="price">1 200 ₽</p></article>
+  <article class="product" data-category="Вино"><h3>Пино Гриджино</h3><p>Вино</p><p class="price">1 200 ₽</p></article>
+  <article class="product" data-category="Вино"><h3>Киндзмараули</h3><p>Вино</p><p class="price">1 200 ₽</p></article>
+  <article class="product" data-category="Вино"><h3>Саперави</h3><p>Вино</p><p class="price">1 300 ₽</p></article>
+  <article class="product" data-category="Водка"><h3>Байкал 0.5 л</h3><p>Водка</p><p class="price">1 000 ₽</p></article>
+  <article class="product" data-category="Водка"><h3>Тундра 0.5 л</h3><p>Водка</p><p class="price">1 000 ₽</p></article>
+  <article class="product" data-category="Водка"><h3>Белуга 0.5 л</h3><p>Водка</p><p class="price">1 600 ₽</p></article>
+  <article class="product" data-category="Коньяк"><h3>Старейшина 3 года 0.5 л</h3><p>Коньяк</p><p class="price">1 200 ₽</p></article>
+  <article class="product" data-category="Коньяк"><h3>Старейшина 5 лет 0.5 л</h3><p>Коньяк</p><p class="price">1 500 ₽</p></article>
+  <article class="product" data-category="Коньяк"><h3>Армянский коньяк 5 звёзд</h3><p>Коньяк</p><p class="price">1 400 ₽</p></article>
+  <article class="product" data-category="Виски"><h3>Ballantine’s 0.7 л</h3><p>Виски</p><p class="price">3 000 ₽</p></article>
+  <article class="product" data-category="Виски"><h3>Red Label 0.7 л</h3><p>Виски</p><p class="price">3 000 ₽</p></article>
+  <article class="product" data-category="Виски"><h3>Jack Daniel’s 0.7 л</h3><p>Виски</p><p class="price">3 000 ₽</p></article>
+  <article class="product" data-category="Игристое"><h3>Martini Prosecco 0.75 л</h3><p>Игристое</p><p class="price">2 000 ₽</p></article>
+  <article class="product" data-category="Игристое"><h3>Martini Asti 0.75 л</h3><p>Игристое</p><p class="price">2 000 ₽</p></article>
+  <article class="product" data-category="Вермут"><h3>Martini Bianco 0.75 л</h3><p>Вермут</p><p class="price">1 700 ₽</p></article>
+  <article class="product" data-category="Вермут"><h3>Санте Стефано Бьянко</h3><p>Вермут</p><p class="price">1 300 ₽</p></article>
+  <article class="product" data-category="Джин"><h3>Барристер 0.7 л</h3><p>Джин</p><p class="price">1 500 ₽</p></article>
+  <article class="product" data-category="Безалкогольное"><h3>Rich яблоко 1 л</h3><p>Безалкогольное</p><p class="price">400 ₽</p></article>
+  <article class="product" data-category="Безалкогольное"><h3>Rich апельсин 1 л</h3><p>Безалкогольное</p><p class="price">400 ₽</p></article>
+  <article class="product" data-category="Безалкогольное"><h3>Rich вишня 1 л</h3><p>Безалкогольное</p><p class="price">400 ₽</p></article>
+  <article class="product" data-category="Безалкогольное"><h3>Добрый Cola 1 л</h3><p>Безалкогольное</p><p class="price">400 ₽</p></article>
+  <article class="product" data-category="Табачная продукция"><h3>Сигареты</h3><p>Табачная продукция</p><p class="price">400 ₽</p></article>
+  </div>
+</section>
+<section id="contacts" class="contacts" aria-labelledby="contacts-title">
+  <h2 id="contacts-title">Контакты BNK</h2>
+  <p>По вопросам каталога можно связаться с администратором.</p>
+  <a class="cta" href="tel:+79241792979" aria-label="Позвонить администратору BNK">Позвонить: 8 924 179-29-79</a>
+</section>
 </main>
-
-<div class="modal" id="orderModal">
- <div class="modal-content">
-  <h2>BNK</h2>
-  <h3>Связаться с администратором</h3>
-  <p>По вопросам ассортимента и доступных услуг</p>
-  <div class="phone">8 924 179-29-79</div>
-  <button onclick="callAdmin()">Позвонить администратору</button>
-  <button class="close" onclick="closeModal()">Закрыть</button>
- </div>
-</div>
-
-<footer>© BNK — каталог продукции</footer>
-
+<footer>© BNK · Новосибирск</footer>
 <script>
-const products = [
- {name:"Бад (Bud)",category:"Пиво",price:200,info:true},
- {name:"Шпатен",category:"Пиво",price:250,info:true},
- {name:"Мельник",category:"Пиво",price:200,info:true},
-
- {name:"Маре Альто",category:"Вино",price:1300,info:true},
- {name:"Алазанская долина",category:"Вино",price:1200,info:true},
- {name:"Кастилио",category:"Вино",price:1200,info:true},
- {name:"Пино Гриджино",category:"Вино",price:1200,info:true},
- {name:"Киндзмараули",category:"Вино",price:1200,info:true},
- {name:"Саперави",category:"Вино",price:1300,info:true},
-
- {name:"Байкал 0.5 л",category:"Водка",price:1000,info:true},
- {name:"Тундра 0.5 л",category:"Водка",price:1000,info:true},
- {name:"Белуга 0.5 л",category:"Водка",price:1600,info:true},
-
- {name:"Старейшина 3 года 0.5 л",category:"Коньяк",price:1200,info:true},
- {name:"Старейшина 5 лет 0.5 л",category:"Коньяк",price:1500,info:true},
- {name:"Армянский коньяк 5 звёзд",category:"Коньяк",price:1400,info:true},
-
- {name:"Ballantine’s 0.7 л",category:"Виски",price:3000,info:true},
- {name:"Red Label 0.7 л",category:"Виски",price:3000,info:true},
- {name:"Jack Daniel’s 0.7 л",category:"Виски",price:3000,info:true},
-
- {name:"Martini Prosecco 0.75 л",category:"Игристое",price:2000,info:true},
- {name:"Martini Asti 0.75 л",category:"Игристое",price:2000,info:true},
-
- {name:"Martini Bianco 0.75 л",category:"Вермут",price:1700,info:true},
- {name:"Санте Стефано Бьянко",category:"Вермут",price:1300,info:true},
-
- {name:"Барристер 0.7 л",category:"Джин",price:1500,info:true},
-
- {name:"Rich яблоко 1 л",category:"Безалкогольное",price:400},
- {name:"Rich апельсин 1 л",category:"Безалкогольное",price:400},
- {name:"Rich вишня 1 л",category:"Безалкогольное",price:400},
- {name:"Добрый Cola 1 л",category:"Безалкогольное",price:400},
-
- {name:"Сигареты",category:"Табачная продукция",price:400,info:true}
-];
-
-let cart = [];
-let activeCategory = "Все";
-
-function render(){
- const search = document.getElementById("search").value.toLowerCase();
- const list = products.filter(p =>
-  (activeCategory==="Все" || p.category===activeCategory) &&
-  p.name.toLowerCase().includes(search)
- );
- document.getElementById("products").innerHTML = list.map((p)=>{
-  const index=products.indexOf(p);
-  return `<div class="product">
-   <h3>${p.name}</h3>
-   <p>${p.category}</p>
-   <div class="price">${p.price} ₽</div>
-   <button onclick="addToCart(${index})">${p.info?"Подробнее":"Добавить в корзину"}</button>
-  </div>`;
- }).join("");
-}
-
-function filterCategory(category){
- activeCategory=category;
- render();
- document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
-
-function addToCart(index){
- const p=products[index];
- if(p.info){
-  showModal();
-  return;
- }
- const found=cart.find(x=>x.name===p.name);
- if(found) found.qty++;
- else cart.push({...p,qty:1});
- updateCart();
-}
-
-function updateCart(){
- const box=document.getElementById("cartItems");
- if(!cart.length){
-  box.innerHTML="Корзина пуста";
- }else{
-  box.innerHTML=cart.map((p,i)=>`
-   <div class="cart-row">
-    <span>${p.name}<br>${p.price} ₽ × ${p.qty}</span>
-    <span>
-     <button onclick="changeQty(${i},-1)">−</button>
-     <button onclick="changeQty(${i},1)">+</button>
-    </span>
-   </div>`).join("");
- }
- const sum=cart.reduce((s,p)=>s+p.price*p.qty,0);
- document.getElementById("total").textContent="Итого: "+sum+" ₽";
-}
-
-function changeQty(i,n){
- cart[i].qty+=n;
- if(cart[i].qty<=0) cart.splice(i,1);
- updateCart();
-}
-
-function clearCart(){
- cart=[];
- updateCart();
-}
-
-function checkout(){
- if(!cart.length){
-  alert("Корзина пуста");
-  return;
- }
- showModal();
-}
-
-function showModal(){
- document.getElementById("orderModal").style.display="flex";
-}
-function closeModal(){
- document.getElementById("orderModal").style.display="none";
-}
-function callAdmin(){
- window.location.href="tel:+79241792979";
-}
-
-render();
-updateCart();
+(() => {
+  const filters = document.querySelector('#filters');
+  const search = document.querySelector('#search');
+  const category = document.querySelector('#category');
+  const empty = document.querySelector('#empty');
+  const cards = [...document.querySelectorAll('.product')];
+  function filter() {
+    const query = search.value.trim().toLocaleLowerCase('ru');
+    const selected = category.value;
+    let shown = 0;
+    for (const card of cards) {
+      const title = card.querySelector('h3').textContent.toLocaleLowerCase('ru');
+      const matches = (!selected || card.dataset.category === selected) && title.includes(query);
+      card.hidden = !matches;
+      if (matches) shown++;
+    }
+    empty.hidden = shown !== 0;
+  }
+  filters.hidden = false;
+  search.addEventListener('input', filter);
+  category.addEventListener('change', filter);
+  filter();
+})();
 </script>
 </body>
 </html>
